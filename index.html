@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mini Project Management Tool</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #eef2f7;
+    }
+    .box {
+        width: 420px;
+        margin: 70px auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    h2 {
+        text-align: center;
+    }
+    input, select, button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+    }
+    button {
+        background: #4CAF50;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 6px;
+    }
+    button:hover {
+        background: #43a047;
+    }
+    ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 15px;
+    }
+    li {
+        background: #f4f6f8;
+        padding: 10px;
+        margin-bottom: 8px;
+        border-radius: 6px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .status {
+        font-size: 12px;
+        font-weight: bold;
+    }
+    .delete {
+        background: #e53935;
+        border: none;
+        color: white;
+        padding: 5px 8px;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Project Management Tool</h2>
+
+    <input type="text" id="project" placeholder="Project Name">
+    
+    <select id="status">
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+    </select>
+
+    <button onclick="addProject()">Add Project</button>
+
+    <ul id="list"></ul>
+</div>
+
+<script>
+function addProject() {
+    let project = document.getElementById("project").value;
+    let status = document.getElementById("status").value;
+
+    if(project === ""){
+        alert("Please enter project name");
+        return;
+    }
+
+    let li = document.createElement("li");
+    li.innerHTML = `
+        <span>${project} 
+            <span class="status">(${status})</span>
+        </span>
+        <button class="delete" onclick="this.parentElement.remove()">X</button>
+    `;
+
+    document.getElementById("list").appendChild(li);
+    document.getElementById("project").value = "";
+}
+</script>
+
+</body>
+</html>
